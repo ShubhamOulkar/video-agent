@@ -14,7 +14,6 @@ class ContextBuilder:
     @staticmethod
     def build(
         search_results,
-        video_dir: Path,
     ) -> dict:
 
         segments = []
@@ -71,13 +70,6 @@ class ContextBuilder:
             else:
                 merged.append(current)
 
-        # ---------------------------------------
-        # Build video path
-        # ---------------------------------------
-
-        video_path = video_dir / merged[0]["file_name"]
-
         return {
-            "video_path": video_path,
             "segments": merged,
         }

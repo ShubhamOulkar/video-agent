@@ -1,6 +1,7 @@
 from services.marengo import MarengoService
 from services.pinecone import PineconeService
-
+from context.context_builder import ContextBuilder
+from config import PINECONE_TOP_K
 
 class RetrievalService:
     """
@@ -10,12 +11,11 @@ class RetrievalService:
     def __init__(self) -> None:
         self.marengo = MarengoService()
         self.pinecone = PineconeService()
+        self.context = ContextBuilder()
 
     def search(
         self,
         query: str,
-        top_k: int,
-        embedding_option: str,
     ):
         """
         Search Pinecone using a Marengo text embedding.
@@ -34,7 +34,11 @@ class RetrievalService:
         # --------------------------------------------------
 
         results = self.pinecone.query(
-            embedding=query_embedding, top_k=top_k, embedding_option=embedding_option
+            embedding=query_embedding, top_k=PINECONE_TOP_K, embedding_option="audio"
         )
 
-        return results
+        context = self.context.build(results)
+
+        print("Context for gemini:", context)
+
+        return context

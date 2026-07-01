@@ -1,0 +1,17 @@
+[project]
+name = "video-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pinecone>=9.1.0",
+    "pydantic-ai>=2.1.0",
+    "pydantic-ai-slim[google]>=2.1.0",
+    "twelvelabs>=1.2.8",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.20",
+]

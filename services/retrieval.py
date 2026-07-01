@@ -14,7 +14,8 @@ class RetrievalService:
     def search(
         self,
         query: str,
-        top_k: int = 5,
+        top_k: int,
+        embedding_option: str,
     ):
         """
         Search Pinecone using a Marengo text embedding.
@@ -33,8 +34,7 @@ class RetrievalService:
         # --------------------------------------------------
 
         results = self.pinecone.query(
-            embedding=query_embedding,
-            top_k=top_k,
+            embedding=query_embedding, top_k=top_k, embedding_option=embedding_option
         )
 
         return results

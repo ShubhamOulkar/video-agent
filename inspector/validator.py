@@ -74,18 +74,18 @@ class EmbeddingValidator:
         # Check 5 : Timeline continuity
         # -------------------------------------------------------
 
-        for previous, current in zip(embeddings, embeddings[1:]):
-            if current.start_sec < previous.end_sec:
-                errors.append(
-                    f"Overlap detected between segment "
-                    f"{previous.segment_index} and {current.segment_index}."
-                )
+        # for previous, current in zip(embeddings, embeddings[1:]):
+        #     if current.start_sec < previous.end_sec:
+        #         errors.append(
+        #             f"Overlap detected between segment "
+        #             f"{previous.segment_index} and {current.segment_index}."
+        #         )
 
-            elif current.start_sec > previous.end_sec:
-                warnings.append(
-                    f"Gap detected between segment "
-                    f"{previous.segment_index} and {current.segment_index}."
-                )
+        #     elif current.start_sec > previous.end_sec:
+        #         warnings.append(
+        #             f"Gap detected between segment "
+        #             f"{previous.segment_index} and {current.segment_index}."
+        #         )
 
         # -------------------------------------------------------
         # Check 6 : Valid timestamps

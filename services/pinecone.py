@@ -109,11 +109,12 @@ class PineconeService:
         name = "_".join(name.split())
 
         return name
-    
+
     def query(
         self,
         embedding: list[float],
-        top_k: int = 5,
+        top_k: int,
+        embedding_option: str,
     ):
         """
         Search for the nearest video segments.
@@ -125,6 +126,7 @@ class PineconeService:
             vector=embedding,
             top_k=top_k,
             include_metadata=True,
+            filter={"embedding_option": embedding_option},
         )
 
         return response

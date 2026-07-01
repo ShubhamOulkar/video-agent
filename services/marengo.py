@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-import config 
+import config
 
 from twelvelabs import (
     TwelveLabs,
@@ -11,10 +11,11 @@ from twelvelabs import (
     Asset,
     AssetDetail,
     EmbeddingSuccessResponse,
-    TextInputRequest
+    TextInputRequest,
 )
 
 from config import TWELVELABS_API_KEY
+
 
 class MarengoService:
     """
@@ -72,7 +73,7 @@ class MarengoService:
 
         print("Generating embeddings...")
 
-        video_request = VideoInputRequest(
+        video_request: VideoInputRequest = VideoInputRequest(
             media_source=MediaSource(asset_id=asset.id),
             embedding_option=[
                 "visual",
@@ -83,7 +84,7 @@ class MarengoService:
                 "clip",
             ],
             embedding_type=[
-                "fused_embedding",
+                "separate_embedding",
             ],
             segmentation=VideoSegmentation_Dynamic(
                 dynamic=VideoSegmentationDynamicDynamic(
@@ -129,7 +130,7 @@ class MarengoService:
         response = self.create_embeddings(asset)
 
         return response
-    
+
     def embed_text(self, text: str) -> list[float]:
         """
         Generate a Marengo embedding for a text query.

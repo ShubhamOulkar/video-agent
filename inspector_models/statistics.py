@@ -1,9 +1,11 @@
 from pydantic import BaseModel, computed_field
 
+
 class ValidationResult(BaseModel):
     is_valid: bool
     errors: list[str]
     warnings: list[str]
+
 
 class DurationStatistics(BaseModel):
     minimum: float
@@ -17,6 +19,7 @@ class EmbeddingStatistics(BaseModel):
     dimension: int
     unique_dimensions: list[int]
 
+
 class SegmentInfo(BaseModel):
     index: int
     start_sec: float
@@ -27,6 +30,7 @@ class SegmentInfo(BaseModel):
     @property
     def midpoint_sec(self) -> float:
         return round((self.start_sec + self.end_sec) / 2, 2)
+
 
 class VideoStatistics(BaseModel):
     total_segments: int
